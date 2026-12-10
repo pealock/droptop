@@ -2,12 +2,12 @@ from screeninfo import get_monitors
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
-
+# Return monitor array and select based on active_bay
 def get_monitor_for_bay(active_bay):
     monitors = sorted(get_monitors(), key=lambda m: m.x)
     return monitors[(active_bay - 1) % len(monitors)]
 
-
+# Initialize driver settings and return for use in main
 def create_driver(bay):
     monitor = get_monitor_for_bay(bay)
 

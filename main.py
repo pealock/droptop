@@ -24,6 +24,7 @@ password = os.getenv("PASSWORD")
 driver = create_driver(active_bay)
 wait = WebDriverWait(driver, 60)
 
+# Open droptop function
 def open_droptop():
     driver.get('https://droptop-app.com')
     login_flow(wait=wait, email=email, password=password)
