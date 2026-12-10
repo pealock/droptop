@@ -29,6 +29,7 @@ def open_droptop():
     login_flow(wait=wait, email=email, password=password)
     site_select(wait=wait)
     bay_selection(driver=driver, wait=wait, active_bay=active_bay)
+    driver.minimize_window()
     place_on_monitor(driver=driver, active_bay=active_bay)
     driver.maximize_window()
     driver.execute_script("document.body.style.zoom = '1.25'")
