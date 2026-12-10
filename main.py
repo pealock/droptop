@@ -1,4 +1,5 @@
 import argparse
+import pyautogui
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from chrome_options import options
@@ -31,8 +32,8 @@ def open_droptop():
     bay_selection(driver=driver, wait=wait, active_bay=active_bay)
     driver.minimize_window()
     place_on_monitor(driver=driver, active_bay=active_bay)
-    driver.fullscreen_window()
     driver.execute_script("document.body.style.zoom = '1.25'")
+    pyautogui.hotkey('F11')
 
 open_droptop()
 
