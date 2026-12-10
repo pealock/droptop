@@ -1,8 +1,7 @@
 import argparse
-import pyautogui
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
-from chrome_options import options
+from browser import create_driver
 from login_flow import login_flow
 from bay_selection import bay_selection
 from place_on_monitor import place_on_monitor
@@ -22,7 +21,7 @@ email = os.getenv("EMAIL")
 password = os.getenv("PASSWORD")
 
 # Define driver and options
-driver = webdriver.Chrome(options=options)
+driver = create_driver(active_bay)
 wait = WebDriverWait(driver, 60)
 
 def open_droptop():
@@ -30,10 +29,9 @@ def open_droptop():
     login_flow(wait=wait, email=email, password=password)
     site_select(wait=wait)
     bay_selection(driver=driver, wait=wait, active_bay=active_bay)
-    driver.minimize_window()
     place_on_monitor(driver=driver, active_bay=active_bay)
+    driver.fullscreen_window()
     driver.execute_script("document.body.style.zoom = '1.25'")
-    pyautogui.hotkey('F11')
 
 open_droptop()
 
