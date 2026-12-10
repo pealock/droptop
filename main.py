@@ -9,21 +9,19 @@ from dotenv import load_dotenv
 import time
 import os
 
-# Load env
-load_dotenv(dotenv_path='.env')
-email = os.getenv("EMAIL")
-password = os.getenv("PASSWORD")
-bay = os.getenv("BAY")
-
-
-# Define driver and options
-driver = webdriver.Chrome(options=options)
-wait = WebDriverWait(driver, 60)
-
 # Define active bay
 parser = argparse.ArgumentParser(description="Run the bay automation")
 parser.add_argument("active_bay", type=int)
 active_bay = parser.parse_args().active_bay
+
+# Load env
+load_dotenv(dotenv_path='.env')
+email = os.getenv("EMAIL")
+password = os.getenv("PASSWORD")
+
+# Define driver and options
+driver = webdriver.Chrome(options=options)
+wait = WebDriverWait(driver, 60)
 
 def open_droptop():
     driver.get('https://droptop-app.com')
