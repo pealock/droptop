@@ -4,7 +4,6 @@ from selenium.webdriver.support.ui import WebDriverWait
 from browser import create_driver
 from login_flow import login_flow
 from bay_selection import bay_selection
-from place_on_monitor import place_on_monitor
 from site_select import site_select
 from dotenv import load_dotenv
 import time
@@ -30,7 +29,5 @@ def open_droptop():
     login_flow(wait=wait, email=email, password=password)
     site_select(wait=wait)
     bay_selection(driver=driver, wait=wait, active_bay=active_bay)
-    #place_on_monitor(driver=driver, active_bay=active_bay)
-    #driver.fullscreen_window()
     driver.execute_script("document.body.style.zoom = '1.25'")
 open_droptop()
