@@ -1,0 +1,31 @@
+import argparse
+from selenium.webdriver.support.ui import WebDriverWait
+from browser import create_driver
+from login_flow import login_flow
+from bay_selection import bay_selection
+from site_select import site_select
+from dotenv import load_dotenv
+import os
+
+# Define active bay
+parser = argparse.ArgumentParser(description="Run the bay automation")
+parser.add_argument("active_bay", type=int)
+active_bay = parser.parse_args().active_bay
+
+# Load env
+load_dotenv(dotenv_path='.env')
+email = os.getenv("EMAIL")
+password = os.getenv("PASSWORD")
+
+# Define driver and options
+driver = create_driver(active_bay)
+wait = WebDriverWait(driver, 60)
+
+# Open droptop function
+def open_droptop():
+    driver.get('https://droptop-app.com')
+    login_flow(wait=wait, email=email, password=password)
+    site_select(wait=wait)
+    bay_selection(driver=driver, wait=wait, active_bay=active_bay)
+    driver.execute_script("document.body.style.zoom = '1.25'")
+open_droptop()

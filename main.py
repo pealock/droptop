@@ -1,12 +1,10 @@
 import argparse
-from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from browser import create_driver
 from login_flow import login_flow
 from bay_selection import bay_selection
 from site_select import site_select
 from dotenv import load_dotenv
-import time
 import os
 
 # Define active bay

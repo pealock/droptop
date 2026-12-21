@@ -1,5 +1,4 @@
 from selenium.webdriver.support import expected_conditions as ec
-from selenium.webdriver.common.by import By
 import time
 
 def bay_selection(driver, wait, active_bay):
