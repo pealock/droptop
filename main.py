@@ -6,6 +6,7 @@ from bay_selection import bay_selection
 from site_select import site_select
 from dotenv import load_dotenv
 import os
+from pathlib import Path
 
 # Define active bay
 parser = argparse.ArgumentParser(description="Run the bay automation")
@@ -13,7 +14,8 @@ parser.add_argument("active_bay", type=int)
 active_bay = parser.parse_args().active_bay
 
 # Load env
-load_dotenv(dotenv_path='.env')
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=env_path)
 email = os.getenv("EMAIL")
 password = os.getenv("PASSWORD")
 
