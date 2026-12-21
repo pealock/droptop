@@ -13,7 +13,7 @@ parser.add_argument("active_bay", type=int)
 active_bay = parser.parse_args().active_bay
 
 # Load env
-load_dotenv(dotenv_path='../.env')
+load_dotenv(dotenv_path='.env')
 email = os.getenv("EMAIL")
 password = os.getenv("PASSWORD")
 
